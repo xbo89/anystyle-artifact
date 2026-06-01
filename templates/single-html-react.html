@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="icon" href="data:,">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ds-bg: #F3F1F1; --ds-fg: #1A1A1A; --ds-body: #5D5D5D;
+    --ds-placeholder: #999999; --ds-line: #E8E8E8; --ds-line-strong: #B2B2B2;
+    --ds-accent: #E95151;
+    --ds-shadow-card: 0 8px 24px rgba(28,28,32,.04);
+    --ds-shadow-float: 0 0 2px rgba(28,28,32,.16), 0 8px 16px rgba(28,28,32,.08);
+    --ds-radius-card: 12px; --ds-radius-panel: 16px; --ds-radius-pill: 999px;
+  }
+  * { box-sizing: border-box; }
+  html, body, #root { margin: 0; height: 100%; }
+  body { background: var(--ds-bg); color: var(--ds-body);
+         font: 400 16px/1.5 Inter, "PingFang SC", system-ui, sans-serif;
+         letter-spacing: 0.015em; -webkit-font-smoothing: antialiased; }
+  #root { display: grid; place-items: center; }
+  .stage { width: 480px; height: 600px; position: relative; overflow: hidden;
+           background: white; border: 1px solid var(--ds-line);
+           border-radius: var(--ds-radius-panel); box-shadow: var(--ds-shadow-card);
+           padding: 32px; }
+  h1 { font-size: 36px; font-weight: 500; letter-spacing: 0.005em;
+       color: var(--ds-fg); margin: 0 0 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important;
+                              transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "react":           "https://esm.sh/react@18.3.1",
+    "react-dom/client":"https://esm.sh/react-dom@18.3.1/client",
+    "motion/react":    "https://esm.sh/motion@latest/react"
+  }
+}
+</script>
+
+<script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence } from 'motion/react';
+
+function App() {
+  return React.createElement('div', { className: 'stage' },
+    React.createElement(motion.h1, {
+      initial: { opacity: 0, y: 8 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.4, ease: 'easeOut' }   // Track A (strict baseline). Spring allowed in Track B.
+    }, '__HEADLINE__'),
+    React.createElement('p', null, '__BODY__')
+  );
+}
+
+createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+
+</body>
+</html>

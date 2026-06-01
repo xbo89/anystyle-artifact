@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--ds-bg);font-family:var(--ds-font-sans)}
+  h4{margin:0 0 10px;font:500 11px/14px var(--ds-font-sans);color:var(--as-text-caption);letter-spacing:.04em;text-transform:uppercase}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .tile{
+    background:#fff;border:1px solid var(--as-line-l3);border-radius:10px;
+    padding:10px;height:88px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .swatch{
+    flex:1;border-radius:6px;margin-bottom:8px;
+    background-image:
+      linear-gradient(45deg, var(--as-line-l2) 25%, transparent 25%, transparent 75%, var(--as-line-l2) 75%),
+      linear-gradient(45deg, var(--as-line-l2) 25%, transparent 25%, transparent 75%, var(--as-line-l2) 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+  }
+  .swatch.solid{ background:#fff; background-image:none }
+  .swatch > span{
+    display:block;width:100%;height:100%;border-radius:6px;
+  }
+  .k{font:500 10px/12px var(--ds-font-mono);color:var(--as-text-title)}
+  .v{font:400 9px/12px var(--ds-font-mono);color:var(--as-text-caption);margin-top:2px}
+  section+section{margin-top:16px}
+</style></head><body>
+
+<h4>Neutral fill wash (on-hover, on-press for icon buttons & nav items)</h4>
+<div class="row">
+  <div class="tile"><div class="swatch"><span style="background:var(--as-fill-hover)"></span></div><div class="k">fill-hover</div><div class="v">rgba(26,26,26,.05)</div></div>
+  <div class="tile"><div class="swatch"><span style="background:var(--as-fill-pressed)"></span></div><div class="k">fill-pressed</div><div class="v">rgba(26,26,26,.08)</div></div>
+  <div class="tile"><div class="swatch"><span style="background:var(--as-fill-active)"></span></div><div class="k">fill-active</div><div class="v">rgba(26,26,26,.06)</div></div>
+  <div class="tile"><div class="swatch"><span style="background:var(--as-fill-active-hover)"></span></div><div class="k">fill-active-hover</div><div class="v">rgba(26,26,26,.10)</div></div>
+  <div class="tile"><div class="swatch"><span style="background:var(--as-fill-active-pressed)"></span></div><div class="k">fill-active-pressed</div><div class="v">rgba(26,26,26,.14)</div></div>
+</div>
+
+<section>
+  <h4>Block fills (tinted brand wash for selected content-blocks)</h4>
+  <div class="row" style="grid-template-columns:repeat(2,1fr)">
+    <div class="tile"><div class="swatch"><span style="background:var(--as-fill-block-hover)"></span></div><div class="k">fill-block-hover</div><div class="v">rgba(233,81,81,.06)</div></div>
+    <div class="tile"><div class="swatch"><span style="background:var(--as-fill-block-selected)"></span></div><div class="k">fill-block-selected</div><div class="v">rgba(233,81,81,.10)</div></div>
+  </div>
+</section>
+
+<section>
+  <h4>Primary button · default / hover / pressed / disabled</h4>
+  <div class="row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-primary)"></span></div><div class="k">fill-primary</div><div class="v">I500 · #E95151</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-primary-hover)"></span></div><div class="k">fill-primary-hover</div><div class="v">I600 · #D64242</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-primary-pressed)"></span></div><div class="k">fill-primary-pressed</div><div class="v">I700 · #B53333</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-primary-disabled)"></span></div><div class="k">fill-primary-disabled</div><div class="v">I200 · #F7B0B0</div></div>
+  </div>
+</section>
+
+<section>
+  <h4>Semantic fills · status</h4>
+  <div class="row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-secondary)"></span></div><div class="k">fill-secondary</div><div class="v">N100 · #F3F1F1</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-success)"></span></div><div class="k">fill-success</div><div class="v">G500 · #2BBC6B</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-danger)"></span></div><div class="k">fill-danger</div><div class="v">R500 · #E04040</div></div>
+    <div class="tile"><div class="swatch solid"><span style="background:var(--as-fill-warning)"></span></div><div class="k">fill-warning</div><div class="v">#E99451</div></div>
+  </div>
+</section>
+
+</body></html>

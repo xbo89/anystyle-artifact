@@ -1,0 +1,11 @@
+{
+  "name": "anystyle-artifact",
+  "displayName": "Anystyle Artifact",
+  "version": "1.0.0",
+  "description": "Generate small, calm, expressive single-file HTML artifacts — cards, banners, hero visuals, OG / share images, in-product promo banners, onboarding sheets, invite dialogs, micro-interaction demos, lookbook frames — on a restrained design baseline with one well-chosen creative lever.",
+  "author": { "name": "xbo89" },
+  "homepage": "https://github.com/xbo89/anystyle-artifact",
+  "repository": "https://github.com/xbo89/anystyle-artifact",
+  "license": "MIT",
+  "keywords": ["artifact", "html", "design", "banner", "og-image", "card", "hero", "generative"]
+}

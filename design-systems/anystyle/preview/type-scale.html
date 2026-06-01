@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Type — Scale</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:40px 48px; background:var(--as-bg-body); }
+  .kicker { font:500 11px/1 var(--ds-font-mono); letter-spacing:.08em; text-transform:uppercase;
+            color:var(--as-text-caption); margin:0 0 28px; }
+  .row { display:grid; grid-template-columns: 150px 1fr; gap:24px;
+         padding:18px 0; border-top:1px solid var(--as-line-l3); align-items:start; }
+  .row:last-child { border-bottom:1px solid var(--as-line-l3); }
+  .spec { font:400 11px/1.4 var(--ds-font-mono); color:var(--as-text-caption);
+          padding-top:4px; white-space:pre-line; }
+  .spec b { display:block; color:var(--as-text-title); font-weight:500; margin-bottom:2px;
+            letter-spacing:.04em; text-transform:uppercase; font-size:10px; }
+  .ex { color:var(--as-text-title); max-width:680px; }
+  .chip { display:inline-flex; align-items:center; height:24px; padding:0 10px;
+          background:var(--as-fill-n2); border:1px solid var(--as-line-l3); border-radius:12px; }
+</style></head>
+<body>
+  <p class="kicker">Type scale · Inter variable</p>
+
+  <div class="row">
+    <div class="spec"><b>Display</b>Inter · 300 · 32 / 36
+Tracking −0.02em</div>
+    <div class="ex ds-display">Small, calm, expressive artifacts</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>H1</b>Inter · 500 · 22 / 28
+Tracking −0.01em</div>
+    <div class="ex ds-h1">Modern &amp; Contemporary Architects</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>H2</b>Inter · 500 · 18 / 32
+Section title</div>
+    <div class="ex ds-h2">Modern &amp; Contemporary Japanese Architects</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>H3 / Label</b>Inter · 500 · 16 / 24
+Section header</div>
+    <div class="ex ds-h3">AI Prompts</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Body</b>Inter · 400 · 14 / 24
+text-body · N600</div>
+    <div class="ex ds-body">Create a modern PowerPoint on Japanese architects, showcasing key figures, representative works, design ideas, and influence.</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Body S</b>Inter · 400 · 12 / 18
+Secondary copy</div>
+    <div class="ex ds-body-s">Used for denser secondary copy inside cards and panels — metadata, helper text under inputs, and condensed descriptions.</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Label</b>Inter · 500 · 14 / 18
+Form labels, tabs</div>
+    <div class="ex ds-label">Pinned connectors</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Caption</b>Inter · 400 · 12 / 26
+Tracking +0.015em · N400</div>
+    <div class="ex ds-caption">Captions and footnotes sit at 12px in a muted neutral.</div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Tag</b>Inter · 500 · 12 / 16
+Chip / pill</div>
+    <div class="ex"><span class="chip ds-tag">Research</span> &nbsp; <span class="chip ds-tag">PPT</span> &nbsp; <span class="chip ds-tag">Image</span></div>
+  </div>
+
+  <div class="row">
+    <div class="spec"><b>Mono</b>Source Code Pro
+12 / 18 · tokens, code</div>
+    <div class="ex ds-mono">--as-primary-color : #E53935</div>
+  </div>
+</body></html>

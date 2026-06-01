@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--ds-bg);font-family:var(--ds-font-sans)}
+  h4{margin:0 0 10px;font:500 11px/14px var(--ds-font-sans);color:var(--as-text-caption);letter-spacing:.04em;text-transform:uppercase}
+  section+section{margin-top:16px}
+  .row{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+  .sw{display:flex;flex-direction:column;gap:4px}
+  .chip{aspect-ratio:1;border-radius:8px;border:1px solid var(--as-line-l2)}
+  .lbl{font:500 10px/14px var(--ds-font-sans);color:var(--as-text-title)}
+  .val{font:400 9px/12px var(--ds-font-mono);color:var(--as-text-caption)}
+  .star{color:var(--as-primary-color);margin-left:4px}
+</style></head><body>
+
+<section>
+  <h4>Indigo · <code style="font:500 10px/14px var(--ds-font-mono);color:var(--as-text-body)">I50–I900</code> · accent / primary<span class="star">★ I500 = primary accent</span></h4>
+  <div class="row" id="r-i"></div>
+</section>
+<section>
+  <h4>Blue · <code style="font:500 10px/14px var(--ds-font-mono);color:var(--as-text-body)">B50–B900</code> · link, info, "inserting block"</h4>
+  <div class="row" id="r-b"></div>
+</section>
+<section>
+  <h4>Red · <code style="font:500 10px/14px var(--ds-font-mono);color:var(--as-text-body)">R50–R900</code> · destructive / danger</h4>
+  <div class="row" id="r-r"></div>
+</section>
+<section>
+  <h4>Green · <code style="font:500 10px/14px var(--ds-font-mono);color:var(--as-text-body)">G50–G900</code> · success</h4>
+  <div class="row" id="r-g"></div>
+</section>
+
+<script>
+  const palettes = {
+    i:[['50','#FDECEC'],['100','#FBD6D6'],['200','#F7B0B0'],['300','#F18989'],['400','#EC6B6B'],['500','#E95151'],['600','#D64242'],['700','#B53333'],['800','#8F2626'],['900','#661A1A']],
+    b:[['50','#EAF2FE'],['100','#D1E2FD'],['200','#A8C6FB'],['300','#7FA8F7'],['400','#5789F1'],['500','#3B74EA'],['600','#2E5FCB'],['700','#244BA4'],['800','#1B3A80'],['900','#132A5E']],
+    r:[['50','#FDECEC'],['100','#FBD1D1'],['200','#F7A8A8'],['300','#F17E7E'],['400','#EC5A5A'],['500','#E04040'],['600','#C42E2E'],['700','#9E2323'],['800','#7A1B1B'],['900','#561313']],
+    g:[['50','#E7F7EE'],['100','#C9EDD7'],['200','#98DCAF'],['300','#66C98A'],['400','#3EB870'],['500','#2BBC6B'],['600','#229A56'],['700','#1A7844'],['800','#135932'],['900','#0C3E22']],
+  };
+  const letter = {i:'I', b:'B', r:'R', g:'G'};
+  for (const [k,arr] of Object.entries(palettes)) {
+    document.getElementById('r-'+k).innerHTML = arr.map(([s,v]) =>
+      `<div class="sw"><div class="chip" style="background:var(--as-${letter[k]}${s})"></div><div class="lbl">${letter[k]}${s}</div><div class="val">${v}</div></div>`
+    ).join('');
+  }
+</script>
+</body></html>

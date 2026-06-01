@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--ds-bg);font-family:var(--ds-font-sans)}
+  h4{margin:0 0 14px;font:500 11px/14px var(--ds-font-sans);color:var(--as-text-caption);letter-spacing:.04em;text-transform:uppercase}
+  .row{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+  .sw{display:flex;flex-direction:column;gap:4px}
+  .chip{aspect-ratio:1;border-radius:8px;border:1px solid var(--as-line-l2)}
+  .lbl{font:500 10px/14px var(--ds-font-sans);color:var(--as-text-title)}
+  .val{font:400 9px/12px var(--ds-font-mono);color:var(--as-text-caption)}
+  .note{margin-top:14px;display:flex;gap:16px;align-items:center;font:400 11px/14px var(--ds-font-sans);color:var(--as-text-caption)}
+</style></head><body>
+<h4>Neutral · 15 steps · N00 → N950</h4>
+<div class="row" id="r"></div>
+<div class="note">
+  <span>Canvas = <b style="color:var(--as-text-title)">N100</b> · Title = <b style="color:var(--as-text-title)">N950</b> · Body = <b style="color:var(--as-text-title)">N600</b> · Border = <b style="color:var(--as-text-title)">N200</b> · Placeholder = <b style="color:var(--as-text-title)">N400</b></span>
+</div>
+<script>
+  const steps = [
+    ['N00','#FFFFFF'],['N50','#F8F7F7'],['N100','#F3F1F1'],['N150','#EEECEC'],
+    ['N200','#E8E8E8'],['N250','#E0E0E0'],['N300','#D4D4D4'],['N350','#B2B2B2'],
+    ['N400','#999999'],['N500','#7A7A7A'],['N600','#5D5D5D'],['N700','#3D3D3D'],
+    ['N800','#2A2A2A'],['N900','#1F1F1F'],['N950','#1A1A1A'],
+  ];
+  document.getElementById('r').innerHTML = steps.map(([k,v]) =>
+    `<div class="sw"><div class="chip" style="background:var(--as-${k})"></div><div class="lbl">${k}</div><div class="val">${v}</div></div>`
+  ).join('');
+</script>
+</body></html>

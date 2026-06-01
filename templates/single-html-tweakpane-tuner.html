@@ -1,0 +1,224 @@
+<!doctype html>
+<!--
+  Canonical scaffold for: parameterized WebGL fragment shader + Tweakpane tuner.
+
+  Use when the artifact has >= 3 numeric values that change the look. The user
+  WILL want to tune; without this scaffold their tuning evaporates on reload.
+
+  Pattern:
+    1. Every tunable value is a `uniform float uX` in the shader.
+    2. Mirrored as a property of `PARAMS` in JS.
+    3. Each Tweakpane binding writes back to `PARAMS`.
+    4. Per-frame, `tick()` pushes every PARAMS value to its uniform.
+    5. The "Copy params (JSON)" button at the bottom of the panel writes
+       JSON.stringify(PARAMS) to the clipboard so the user can paste it
+       back over the `const PARAMS = { ... }` block to lock in their look.
+
+  ASCII WARNING: Keep the contents of the `frag = \`...\`` and `vert = \`...\``
+  template literals strictly ASCII. Em-dashes, bullets, smart quotes inside
+  shader source compile-fail with a misleading "line 1 syntax error".
+
+  Replace the placeholder shader / PARAMS / panel bindings with your effect's
+  uniforms. Everything else (boilerplate WebGL setup, RAF loop, Tweakpane +
+  Copy button) is meant to be reused as-is.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__ARTIFACT_TITLE__ - tunable</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ds-bg: #0A0A0C; --ds-fg: rgba(255,255,255,0.92);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--ds-bg);
+    color: var(--ds-fg);
+    font: 400 14px/1.5 Inter, "PingFang SC", system-ui, sans-serif;
+    display: grid; place-items: center;
+  }
+  .stage {
+    position: relative;
+    width: 720px; height: 480px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+  }
+  .stage canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  1.  Shader source — strictly ASCII inside these template literals *
+ * ------------------------------------------------------------------ */
+
+const vert = `
+attribute vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+const frag = `
+precision highp float;
+uniform float uT;
+uniform vec2  uR;
+
+// ---- replace with your effect's parameters ---- //
+uniform float uIntensity;
+uniform float uScale;
+uniform vec3  uTint;
+
+// ---- example body: replace ---- //
+void main() {
+  vec2 uv = gl_FragCoord.xy / uR;
+  vec2 c = uv - 0.5;
+  float r = length(c) * uScale;
+  float v = (1.0 - smoothstep(0.0, 0.5, r)) * uIntensity;
+  v += sin(r * 30.0 - uT * 2.0) * 0.08 * step(r, 0.5);
+  gl_FragColor = vec4(uTint * v, 1.0);
+}
+`;
+
+/* ------------------------------------------------------------------ *
+ *  2.  PARAMS — the single source of truth for tunable state.       *
+ *      Keep this synced with the uniforms declared above.            *
+ * ------------------------------------------------------------------ */
+
+const PARAMS = {
+  intensity: 1.00,
+  scale:     1.40,
+  // Tweakpane stores colors as hex strings; convert before upload.
+  tint:      '#E95151',
+};
+
+/* ------------------------------------------------------------------ *
+ *  3.  WebGL boilerplate — usually unchanged.                       *
+ * ------------------------------------------------------------------ */
+
+const stage = document.getElementById('stage');
+const cv    = document.getElementById('cv');
+const gl    = cv.getContext('webgl', { alpha: false, antialias: true });
+
+function compile(type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src); gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    console.warn('Shader compile error:', gl.getShaderInfoLog(sh));
+  }
+  return sh;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+  -1, -1,  1, -1,  -1, 1,
+   1, -1,  1,  1,  -1, 1,
+]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'aPos');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const uT   = gl.getUniformLocation(prog, 'uT');
+const uR   = gl.getUniformLocation(prog, 'uR');
+const uniforms = {
+  intensity: gl.getUniformLocation(prog, 'uIntensity'),
+  scale:     gl.getUniformLocation(prog, 'uScale'),
+  tint:      gl.getUniformLocation(prog, 'uTint'),
+};
+
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+function fit() {
+  const r = stage.getBoundingClientRect();
+  cv.width  = Math.round(r.width  * DPR);
+  cv.height = Math.round(r.height * DPR);
+  gl.viewport(0, 0, cv.width, cv.height);
+}
+fit();
+window.addEventListener('resize', fit);
+
+function hexToRgb01(hex) {
+  const m = hex.replace('#', '');
+  const r = parseInt(m.substr(0, 2), 16) / 255;
+  const g = parseInt(m.substr(2, 2), 16) / 255;
+  const b = parseInt(m.substr(4, 2), 16) / 255;
+  return [r, g, b];
+}
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const start = performance.now();
+
+function tick(now) {
+  const t = reduceMotion ? 0.0 : (now - start) * 0.001;
+  gl.uniform1f(uT, t);
+  gl.uniform2f(uR, cv.width, cv.height);
+  // ---- per-frame uniform uploads ---- //
+  gl.uniform1f(uniforms.intensity, PARAMS.intensity);
+  gl.uniform1f(uniforms.scale,     PARAMS.scale);
+  const [r, g, b] = hexToRgb01(PARAMS.tint);
+  gl.uniform3f(uniforms.tint, r, g, b);
+
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+  requestAnimationFrame(tick);
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => requestAnimationFrame(tick));
+} else {
+  requestAnimationFrame(tick);
+}
+
+/* ------------------------------------------------------------------ *
+ *  4.  Tweakpane panel + Copy-params button.                        *
+ *      Tweakpane is loaded lazily via dynamic import so the artifact *
+ *      doesn't block first paint on the CDN fetch.                   *
+ * ------------------------------------------------------------------ */
+
+(async () => {
+  const { Pane } = await import('https://cdn.jsdelivr.net/npm/tweakpane@4/dist/tweakpane.min.js');
+  const pane = new Pane({ title: 'Tune', expanded: false });
+  Object.assign(pane.element.style, {
+    position: 'fixed', top: '20px', right: '20px', width: '240px',
+  });
+
+  // ---- replace bindings to match your effect ---- //
+  pane.addBinding(PARAMS, 'intensity', { min: 0, max: 2.5, step: 0.01 });
+  pane.addBinding(PARAMS, 'scale',     { min: 0.2, max: 4.0, step: 0.01 });
+  pane.addBinding(PARAMS, 'tint',      { view: 'color' });
+
+  // ---- Copy-params: ALWAYS include this if >= 3 controls ---- //
+  pane.addBlade({ view: 'separator' });
+  const copyBtn = pane.addButton({ title: 'Copy params (JSON)' });
+  copyBtn.on('click', async () => {
+    const json = JSON.stringify(PARAMS, null, 2);
+    try {
+      await navigator.clipboard.writeText(json);
+      copyBtn.title = 'Copied';
+      setTimeout(() => { copyBtn.title = 'Copy params (JSON)'; }, 1400);
+    } catch (e) {
+      console.log('Copy failed. Here are the params:\n' + json);
+      copyBtn.title = 'See console';
+      setTimeout(() => { copyBtn.title = 'Copy params (JSON)'; }, 1800);
+    }
+  });
+})();
+</script>
+</body>
+</html>

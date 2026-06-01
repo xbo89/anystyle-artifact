@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ — tunable</title>
+<link rel="icon" href="data:,">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ds-bg: #F3F1F1; --ds-fg: #1A1A1A; --ds-body: #5D5D5D;
+    --ds-line: #E8E8E8; --ds-accent: #E95151;
+    --ds-shadow-card: 0 8px 24px rgba(28,28,32,.04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--ds-bg); color: var(--ds-body);
+         font: 400 16px/1.5 Inter, "PingFang SC", system-ui, sans-serif;
+         letter-spacing: 0.015em; display: grid; place-items: center; }
+  .stage { width: 480px; height: 600px; background: white; padding: 32px;
+           border: 1px solid var(--ds-line); border-radius: 16px;
+           box-shadow: var(--ds-shadow-card); display: grid; place-items: center; }
+  .blob { width: 200px; height: 200px; border-radius: 50%;
+          background: radial-gradient(circle at 30% 30%, var(--ds-accent), transparent 70%);
+          filter: blur(8px); transition: transform 0.3s ease-out; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="blob" id="blob"></div>
+</div>
+
+<script type="module">
+import { Pane } from 'https://cdn.jsdelivr.net/npm/tweakpane@4/dist/tweakpane.min.js';
+
+const PARAMS = {
+  size:     200,
+  blur:     8,
+  hue:      '#E95151',
+  rotation: 0,
+};
+
+const blob = document.getElementById('blob');
+const apply = () => {
+  blob.style.width  = PARAMS.size + 'px';
+  blob.style.height = PARAMS.size + 'px';
+  blob.style.filter = `blur(${PARAMS.blur}px)`;
+  blob.style.background = `radial-gradient(circle at 30% 30%, ${PARAMS.hue}, transparent 70%)`;
+  blob.style.transform  = `rotate(${PARAMS.rotation}deg)`;
+};
+apply();
+
+const pane = new Pane({ title: 'Tune', expanded: true });
+pane.addBinding(PARAMS, 'size',     { min: 50, max: 400, step: 1 });
+pane.addBinding(PARAMS, 'blur',     { min: 0,  max: 40,  step: 0.5 });
+pane.addBinding(PARAMS, 'hue',      { view: 'color' });
+pane.addBinding(PARAMS, 'rotation', { min: -180, max: 180, step: 1 });
+pane.on('change', apply);
+
+// Top-right placement
+const paneEl = document.querySelector('.tp-dfwv');
+if (paneEl) { paneEl.style.position = 'fixed'; paneEl.style.top = '16px'; paneEl.style.right = '16px'; }
+</script>
+
+</body>
+</html>

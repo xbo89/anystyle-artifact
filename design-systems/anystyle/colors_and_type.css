@@ -1,0 +1,280 @@
+/* Anystyle baseline — Colors & Type
+   A calm, warm-neutral / off-white palette with a single signature accent
+   (a warm red), set in Inter throughout.
+
+   Two layers live in this file:
+     (1) `--as-*`  — source-of-truth tokens: the N / I / B / R / G scales
+                     plus semantic text / icon / line / fill roles.
+     (2) `--ds-*`  — convenience aliases used by the preview cards; every
+                     `--ds-*` resolves to one of the `--as-*` tokens.
+   Pick whichever layer is more ergonomic for the file you're writing.
+*/
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/InterVariable.ttf") format("truetype-variations"),
+       url("fonts/InterVariable.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/InterVariable-Italic.ttf") format("truetype-variations"),
+       url("fonts/InterVariable-Italic.ttf") format("truetype");
+}
+
+:root {
+  /* ═══════════════════════════════════════════════════════════════
+     LAYER 1 — SOURCE TOKENS
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ─── Neutral scale N00 → N950 ─── */
+  --as-N00:   #FFFFFF;  /* pure white surface */
+  --as-N50:   #F8F7F7;  /* canvas wash */
+  --as-N100:  #F3F1F1;  /* app canvas (warm off-white) */
+  --as-N150:  #EEECEC;
+  --as-N200:  #E8E8E8;  /* default 1px line */
+  --as-N250:  #E0E0E0;  /* strong line */
+  --as-N300:  #D4D4D4;
+  --as-N350:  #B2B2B2;  /* disabled text / icon */
+  --as-N400:  #999999;  /* placeholder, caption */
+  --as-N500:  #7A7A7A;
+  --as-N600:  #5D5D5D;  /* icon default, body-2 text */
+  --as-N700:  #3D3D3D;
+  --as-N800:  #2A2A2A;
+  --as-N900:  #1F1F1F;
+  --as-N950:  #1A1A1A;  /* title / primary text */
+
+  /* ─── Accent ramp (the signature warm red) ─── */
+  --as-I50:   #FDECEC;
+  --as-I100:  #FBD6D6;
+  --as-I200:  #F7B0B0;
+  --as-I300:  #F18989;
+  --as-I400:  #EC6B6B;
+  --as-I500:  #E95151;  /* ★ primary accent */
+  --as-I600:  #D64242;
+  --as-I700:  #B53333;
+  --as-I800:  #8F2626;
+  --as-I900:  #661A1A;
+
+  /* ─── Blue (info / link) ─── */
+  --as-B50:   #EAF2FE;
+  --as-B100:  #D1E2FD;
+  --as-B200:  #A8C6FB;
+  --as-B300:  #7FA8F7;
+  --as-B400:  #5789F1;
+  --as-B500:  #3B74EA;
+  --as-B600:  #2E5FCB;
+  --as-B700:  #244BA4;
+  --as-B800:  #1B3A80;
+  --as-B900:  #132A5E;
+
+  /* ─── Red (danger / destructive) ─── */
+  --as-R50:   #FDECEC;
+  --as-R100:  #FBD1D1;
+  --as-R200:  #F7A8A8;
+  --as-R300:  #F17E7E;
+  --as-R400:  #EC5A5A;
+  --as-R500:  #E04040;
+  --as-R600:  #C42E2E;
+  --as-R700:  #9E2323;
+  --as-R800:  #7A1B1B;
+  --as-R900:  #561313;
+
+  /* ─── Green (success) ─── */
+  --as-G50:   #E7F7EE;
+  --as-G100:  #C9EDD7;
+  --as-G200:  #98DCAF;
+  --as-G300:  #66C98A;
+  --as-G400:  #3EB870;
+  --as-G500:  #2BBC6B;  /* ★ semantic success */
+  --as-G600:  #229A56;
+  --as-G700:  #1A7844;
+  --as-G800:  #135932;
+  --as-G900:  #0C3E22;
+
+  /* ─── Semantic: line levels (from faintest → strongest) ─── */
+  --as-line-l1:            rgba(26, 26, 26, 0.04);  /* hairline in tinted fills */
+  --as-line-l2:            rgba(26, 26, 26, 0.08);  /* subtle divider */
+  --as-line-l3:            var(--as-N200);        /* ← default border */
+  --as-line-l4:            var(--as-N250);        /* emphasis border */
+  --as-line-l5:            var(--as-N350);        /* focus outline */
+  --as-line-block-hover:   rgba(26, 26, 26, 0.12);
+  --as-line-block-selected: var(--as-I500);
+  --as-line-block-insert:  var(--as-B500);
+
+  /* ─── Semantic: text roles ─── */
+  --as-text-title:         var(--as-N950);   /* titles, primary UI text */
+  --as-text-body:          var(--as-N600);   /* body copy on white */
+  --as-text-caption:       var(--as-N400);   /* meta, caption */
+  --as-text-placeholder:   var(--as-N400);
+  --as-text-disabled:      var(--as-N350);
+  --as-text-link-normal:   var(--as-B500);
+  --as-text-on-primary-body: #FFFFFF;
+
+  /* ─── Semantic: icon roles ─── */
+  --as-icon-n1:            var(--as-N950);   /* active state */
+  --as-icon-n2:            var(--as-N600);   /* default */
+  --as-icon-n3:            var(--as-N400);   /* muted */
+  --as-icon-disabled:      var(--as-N350);
+  --as-icon-active:        var(--as-I500);
+
+  /* ─── Semantic: brand + fill states ─── */
+  --as-primary-color:      var(--as-I500);
+  --as-fill-hover:            rgba(26, 26, 26, 0.05);
+  --as-fill-pressed:          rgba(26, 26, 26, 0.08);
+  --as-fill-active:           rgba(26, 26, 26, 0.06);
+  --as-fill-active-hover:     rgba(26, 26, 26, 0.10);
+  --as-fill-active-pressed:   rgba(26, 26, 26, 0.14);
+  --as-fill-block-hover:      rgba(233, 81, 81, 0.06);
+  --as-fill-block-selected:   rgba(233, 81, 81, 0.10);
+  --as-fill-primary:          var(--as-I500);
+  --as-fill-primary-hover:    var(--as-I600);
+  --as-fill-primary-pressed:  var(--as-I700);
+  --as-fill-primary-disabled: var(--as-I200);
+  --as-fill-secondary:        var(--as-N100);
+  --as-fill-success:          var(--as-G500);
+  --as-fill-danger:           var(--as-R500);
+  --as-fill-warning:          #E99451;
+
+  /* ─── Semantic: backgrounds ─── */
+  --as-bg-body:            var(--as-N100);   /* app canvas */
+  --as-bg-body-overlay:    rgba(243, 241, 241, 0.7);
+  --as-bg-base:            #FFFFFF;            /* surfaces on canvas */
+  --as-bg-float-base:      rgba(255, 255, 255, 0.85);  /* floating panels */
+  --as-bg-tag:             var(--as-N100);
+  --as-bg-mask:            rgba(26, 26, 26, 0.40);
+
+  /* ─── Shadows ─── */
+  --as-shadow-card:   0px 8px 24px 0px rgba(28, 28, 32, 0.04);
+  --as-shadow-float:  0px 0px 2px 0px rgba(28, 28, 32, 0.16),
+                        0px 8px 16px 0px rgba(28, 28, 32, 0.08);
+  --as-shadow-menu:   0 6px 24px 0 rgba(0, 0, 0, 0.06);
+
+  /* ═══════════════════════════════════════════════════════════════
+     LAYER 2 — CONVENIENCE ALIASES (used by preview cards)
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ─── Neutrals — aliases of the source scale ─── */
+  --ds-bg:              var(--as-bg-body);          /* = N100 #F3F1F1 */
+  --ds-surface:         var(--as-bg-float-base);    /* translucent float */
+  --ds-surface-solid:   var(--as-N00);
+  --ds-surface-muted:   #F5F5F5;                      /* between N50/N100 */
+  --ds-surface-sunk:    var(--as-N100);
+  --ds-hover:           var(--as-fill-hover);       /* 5% black wash */
+  --ds-selected:        var(--as-fill-pressed);     /* 8% black wash */
+
+  --ds-line:            var(--as-line-l3);          /* = N200 #E8E8E8 */
+  --ds-line-strong:     var(--as-line-l4);          /* = N250 #E0E0E0 */
+  --ds-line-faint:      rgb(235, 235, 235);
+  --ds-divider:         var(--as-line-l2);
+
+  /* ─── Text — aliases of semantic text roles ─── */
+  --ds-fg:              var(--as-text-title);       /* = N950 #1A1A1A */
+  --ds-fg-2:            var(--as-N600);             /* = #5D5D5D (icon-n2) */
+  --ds-fg-3:            var(--as-text-caption);     /* = N400 #999999 */
+  --ds-fg-4:            var(--as-text-disabled);    /* = N350 #B2B2B2 */
+  --ds-fg-inverse:      var(--as-text-on-primary-body);
+
+  /* ─── Accent — aliases of the red ramp ─── */
+  --ds-accent:          var(--as-primary-color);    /* = I500 #E95151 */
+  --ds-accent-hover:    var(--as-fill-primary-hover); /* = I600 */
+  --ds-accent-soft:     rgba(233, 81, 81, 0.08);
+
+  /* ─── Semantic ─── */
+  --ds-success:         var(--as-fill-success);     /* = G500 */
+  --ds-info:            rgb(150, 82, 222);            /* AI purple */
+  --ds-info-soft:       rgba(150, 82, 222, 0.10);
+  --ds-warn:            var(--as-fill-warning);     /* #E99451 */
+  --ds-danger:          var(--as-fill-danger);      /* = R500 */
+  --ds-link:            var(--as-text-link-normal); /* = B500 */
+
+  /* Soft pastel tints (roundel backgrounds) */
+  --ds-mint:            rgb(199, 228, 213);
+  --ds-rose:            rgb(229, 183, 185);
+  --ds-lavender:        rgb(204, 182, 222);
+  --ds-sand:            rgb(209, 190, 183);
+  --ds-peach:           rgb(237, 144, 137);
+
+  /* ─── Radii ─── */
+  --ds-r-xs: 4px;      /* tags */
+  --ds-r-sm: 6px;      /* small controls */
+  --ds-r-md: 8px;      /* buttons, nav items */
+  --ds-r-lg: 12px;     /* cards, citations */
+  --ds-r-xl: 16px;     /* panels */
+  --ds-r-2xl: 20px;    /* agent cards */
+  --ds-r-pill: 999px;  /* input, pills, avatars */
+
+  /* ─── Spacing ─── */
+  --ds-sp-1: 2px;
+  --ds-sp-2: 4px;
+  --ds-sp-3: 6px;
+  --ds-sp-4: 8px;
+  --ds-sp-5: 12px;
+  --ds-sp-6: 16px;
+  --ds-sp-7: 24px;
+  --ds-sp-8: 32px;
+  --ds-sp-9: 48px;
+
+  /* ─── Shadows — aliases of source tokens ─── */
+  --ds-shadow-input:   0 0 24px 0 rgba(0, 0, 0, 0.03);
+  --ds-shadow-card:    var(--as-shadow-card);     /* 0 8 24 rgba 1C1C20/4% */
+  --ds-shadow-menu:    var(--as-shadow-menu);     /* 0 6 24 rgba 0,0,0/6% */
+  --ds-shadow-float:   var(--as-shadow-float);    /* two-layer float */
+  --ds-shadow-lift:    0 2px 8px 0 rgba(0, 0, 0, 0.05);
+
+  /* ─── Effects ─── */
+  --ds-blur:            blur(24px);
+  --ds-glass-border:    1px solid rgba(255, 255, 255, 0.3);
+
+  /* ─── Type family ─── */
+  --ds-font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --ds-font-mono: "Source Code Pro", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* ─── Type scale: 12 / 14 / 16 / 22 / 36 ─── */
+  --ds-tracking-tight:   -0.030em;
+  --ds-tracking-normal:   0.015em;
+  --ds-tracking-display:  0.005em;
+}
+
+/* ============================================================
+   Semantic roles (use these directly in markup)
+   ============================================================ */
+
+body.ds, .ds {
+  font-family: var(--ds-font-sans);
+  color: var(--ds-fg);
+  background: var(--ds-bg);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Type scale: a few primary weights — 300 Light for the hero line, 500 Medium
+   for section titles, 700 Bold for labels. 400 is used for body copy. */
+
+.ds-display { /* hero / display line */
+  font: 300 32px/36px var(--ds-font-sans);
+  letter-spacing: -0.02em;
+  color: var(--as-text-title);
+}
+
+.ds-h1, h1.ds { font: 500 22px/28px var(--ds-font-sans); letter-spacing: -0.01em; color: var(--as-text-title); }
+.ds-h2, h2.ds { font: 500 18px/32px var(--ds-font-sans); color: var(--as-text-title); }
+.ds-h3, h3.ds { font: 500 16px/24px var(--ds-font-sans); color: var(--as-text-title); }
+
+.ds-body   { font: 400 14px/24px var(--ds-font-sans); color: var(--as-text-body); }
+.ds-body-m { font: 400 14px/22px var(--ds-font-sans); color: var(--as-text-body); }
+.ds-body-s { font: 400 12px/18px var(--ds-font-sans); color: var(--as-text-body); }
+.ds-caption{ font: 400 12px/26px var(--ds-font-sans); letter-spacing: 0.015em; color: var(--as-text-caption); }
+
+.ds-label    { font: 500 14px/18px var(--ds-font-sans); color: var(--as-text-title); }
+.ds-nav-item { font: 400 14px/18px var(--ds-font-sans); color: var(--as-text-body); }
+.ds-tag      { font: 500 12px/16px var(--ds-font-sans); color: var(--as-text-body); }
+.ds-mono     { font: 400 12px/18px var(--ds-font-mono); color: var(--as-text-title); }
+
+.ds-muted   { color: var(--ds-fg-3); }
+.ds-subtle  { color: var(--ds-fg-2); }
