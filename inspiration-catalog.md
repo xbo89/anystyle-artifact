@@ -99,7 +99,7 @@ These are *named effects* with reference implementations. When the brief is "mak
 
 ## 6 · MCP servers worth installing
 
-These can be opt-in via `scripts/install-mcps.sh`. Don't enable all of them — pick the two or three that match your typical workload.
+These are opt-in. `scripts/install-mcps.sh` lists the install commands for a human to run (the agent should not execute it). Don't enable all of them — pick the two or three that match your typical workload.
 
 | MCP | Purpose | URL |
 |---|---|---|

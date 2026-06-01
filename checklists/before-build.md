@@ -42,7 +42,7 @@ Run through these before generating a single line of code. They take 60 seconds.
 
 ## Output
 
-- [ ] Path decided: `demo/NN_YYYYMMDD_<slug>/index.html` (use `scripts/new-artifact.sh`).
+- [ ] Path decided: `demo/NN_YYYYMMDD_<slug>/index.html` (write the file directly; don't run a shell script).
 - [ ] Template chosen: vanilla, React, or Tweakpane-enabled.
 
 If all boxes check, build. If any is fuzzy, ask the user one more question — don't guess.

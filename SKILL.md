@@ -40,7 +40,9 @@ When in doubt, **default to operations mode** — most users are operations folk
 
 - If a `demo/` directory exists in the current working directory, create the artifact at `demo/<NN_YYYYMMDD>_<slug>/index.html` (NN = max existing index + 1, three digits when ≥ 100).
 - If no `demo/` exists, create one and ask the user to confirm before saving the first artifact there.
-- The helper `scripts/new-artifact.sh "<slug>"` automates this.
+- **Create the file directly with your file-write tool — do not shell out.** To pick NN, list `demo/` with your file tools and add 1. The helper `scripts/new-artifact.sh "<slug>"` does the same thing but is **for humans only**; an agent never needs to run it.
+
+> **Sandboxed / restricted agents (Codex, etc.):** never execute the bundled shell scripts (`install.sh`, `scripts/*.sh`). They are optional human conveniences. Do everything with your file-read/-write tools, and when a step needs a shell command (open a file, start a preview server, take a screenshot), **print the command for the user to run** instead of running it yourself.
 
 ## Anti-goals (refuse or redirect)
 
@@ -65,9 +67,9 @@ For every artifact, your closing message must include:
 ```
 ✓ File:    <path to index.html>
 ✓ Size:    <canvas px>
-✓ Open:    open <path>            # or scripts/preview.sh
+✓ Open:    open <path>            # the user runs this — or double-click the file
 ✓ Export:  In Chrome DevTools → inspect .stage → right-click → Capture node screenshot
 ✓ Edit copy: search the file for "<the headline>"
 ```
 
-This is non-negotiable in operations mode and recommended in builder mode.
+This is non-negotiable in operations mode and recommended in builder mode. These are commands **for the user to run** — print them, don't execute them.

@@ -85,10 +85,10 @@ templates/
   single-html-tweakpane-tuner.html Parameterized fragment shader + Tweakpane + Copy-params button
   single-html-css-tweakpane-tuner.html CSS-vars-driven artifact + Tweakpane (no shader)
 
-scripts/
-  install-mcps.sh         Optional MCP servers (commented, run on demand)
-  new-artifact.sh         Make demo/NN_YYYYMMDD_<slug>/ with template
-  preview.sh              Serve current dir on localhost:5173
+scripts/                  Optional HUMAN helpers — agents should NOT run these;
+  install-mcps.sh         create files directly and print commands for the user.
+  new-artifact.sh         (Make demo/NN_YYYYMMDD_<slug>/ — agent: just write the file.)
+  preview.sh              (Serve current dir on :5173 — agent: tell the user to run it.)
 ```
 
 ## Core philosophy
@@ -103,7 +103,7 @@ scripts/
 
 - Single HTML file with React + Babel runtime via CDN (`templates/single-html-react.html`), or vanilla JS (`templates/single-html-vanilla.html`).
 - All baseline tokens available via `<link rel="stylesheet" href="design-systems/anystyle/colors_and_type.css">` (or paste the relevant tokens inline for a portable single file).
-- No build step needed. Open the HTML directly or run `scripts/preview.sh`.
+- No build step needed. Open the HTML directly (double-click), or serve the folder with any static server (`scripts/preview.sh` is one option — the user runs it, not the agent).
 - React component or vanilla module file only when the user explicitly asks for production-ready output.
 
 ## License
