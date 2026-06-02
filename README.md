@@ -8,12 +8,13 @@
 
 ### Easiest — just ask your agent (recommended)
 
-If you use a desktop/CLI agent (the Codex app, Claude Code, …), the most natural way is to **tell the agent to install it.** Paste this:
+If you use a desktop/CLI agent (the Codex app, Claude Code, …), the most natural way is to **tell it to install the skill.** Just say:
 
-> Install the **anystyle-artifact** Agent Skill from `https://github.com/xbo89/anystyle-artifact`.
-> Clone it into `~/.agents/skills/anystyle-artifact` (create the folder if needed); if I use Claude Code, also clone it into `~/.claude/skills/anystyle-artifact`. Then tell me to restart you, and how to invoke the skill.
+> Install the anystyle-artifact Agent Skill from https://github.com/xbo89/anystyle-artifact
 
-The agent runs the one-time `git clone` (approve it once) and you're set — no terminal needed. Restart the agent afterward so it loads the new skill.
+Codex and Claude Code know where Agent Skills live and will clone it into the right place (Codex uses its `$skill-installer`; Claude Code uses `~/.claude/skills`). Approve the one-time clone, then restart the agent so it loads.
+
+If the agent installs it somewhere odd, or asks where to put it, tell it: the folder just needs to sit at **`~/.agents/skills/anystyle-artifact`** (Codex / OpenClaw / Cursor / Gemini) or **`~/.claude/skills/anystyle-artifact`** (Claude Code).
 
 ### Or — one terminal command
 
