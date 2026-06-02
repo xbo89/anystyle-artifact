@@ -6,29 +6,42 @@
 
 `anystyle-artifact` is a portable [Agent Skill](https://agentskills.io) — one folder with a `SKILL.md`. It works in **Claude Code, OpenAI Codex, OpenClaw, Cursor, Gemini CLI**, and any other agent that reads the Agent Skills format.
 
-**One line** — installs into every supported agent's skills directory:
+### Easiest — just ask your agent (recommended)
+
+If you use a desktop/CLI agent (the Codex app, Claude Code, …), the most natural way is to **tell the agent to install it.** Paste this:
+
+> Install the **anystyle-artifact** Agent Skill from `https://github.com/xbo89/anystyle-artifact`.
+> Clone it into `~/.agents/skills/anystyle-artifact` (create the folder if needed); if I use Claude Code, also clone it into `~/.claude/skills/anystyle-artifact`. Then tell me to restart you, and how to invoke the skill.
+
+The agent runs the one-time `git clone` (approve it once) and you're set — no terminal needed. Restart the agent afterward so it loads the new skill.
+
+### Or — one terminal command
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xbo89/anystyle-artifact/main/install.sh | bash
 ```
 
-Prefer not to pipe a remote script to your shell? Clone it instead:
+Installs into every supported agent's skills directory at once. Prefer plain `git`?
 
 ```bash
+# Codex / OpenClaw / Cursor / Gemini CLI read ~/.agents/skills
 git clone https://github.com/xbo89/anystyle-artifact ~/.agents/skills/anystyle-artifact
-# Claude Code reads ~/.claude/skills — symlink it there too:
-ln -s ~/.agents/skills/anystyle-artifact ~/.claude/skills/anystyle-artifact
+# Claude Code reads ~/.claude/skills
+git clone https://github.com/xbo89/anystyle-artifact ~/.claude/skills/anystyle-artifact
 ```
 
-Per-agent installers (alternatives):
+### Native per-agent installers (optional)
 
-| Agent | Command |
+| Agent | Command (run inside the agent) |
 |---|---|
-| Codex | in a session: `$skill-installer install https://github.com/xbo89/anystyle-artifact` |
+| Codex | `$skill-installer install https://github.com/xbo89/anystyle-artifact` |
 | OpenClaw | `openclaw skills install git:xbo89/anystyle-artifact@main` |
-| Claude Code | clone into `~/.claude/skills/anystyle-artifact`, or use the one-liner |
 
-Then invoke it: in Claude Code type `/anystyle-artifact` (or just describe what you want — "make a calm OG card for our launch"). Other agents auto-select it from the description, or call it explicitly (e.g. `$anystyle-artifact` in Codex).
+### After installing
+
+Restart the agent, then invoke it: in Claude Code type `/anystyle-artifact`; in Codex `$anystyle-artifact`; or just describe what you want — "make a calm OG card for our launch" — and most agents auto-select it from the description.
+
+> **Note on precedence (Codex/OpenClaw):** a project-level `.agents/skills/anystyle-artifact` (inside your working repo) overrides the global `~/.agents/skills` copy. If you installed into a project once, update or delete that copy to pick up a new version.
 
 ## What this skill is for
 
