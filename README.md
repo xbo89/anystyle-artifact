@@ -61,6 +61,7 @@ The work draws from four sources in this priority order:
 SKILL.md                       Entry manifest — read first
 README.md                      This file
 operations-mode.md             How to operate when the user is marketing/ops (no design/dev skill)
+intake.md                      30-second guided pick-list for thin briefs (size / goal / lever)
 workflow.md                    Six-stage production workflow (builder mode)
 principles.md                  What this skill is and isn't (+ continuous / emissive material rules)
 style-baseline.md              Anystyle baseline + deviation rules

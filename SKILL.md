@@ -15,6 +15,13 @@ Look at the user's brief and decide which mode you're in:
 
 When in doubt, **default to operations mode** — most users are operations folks. You can always ask a single question to switch tracks.
 
+## Thin-brief gate — before either mode
+
+Check the brief for three things: **topic + size/placement + context.** If any one is
+missing, read **`intake.md`** and run its 30-second pick-list once (size · goal-vs-free ·
+one expressive lever), then build. If the brief already has all three, **skip intake**
+and build with confident defaults. Never run it twice; pre-fill anything the brief gave.
+
 ## When invoked (builder mode)
 
 1. **Confirm the brief in ≤ 3 questions max.** If the user already specified topic, canvas size, and brand context, skip ahead. Otherwise ask:
@@ -22,6 +29,7 @@ When in doubt, **default to operations mode** — most users are operations folk
    - **Canvas size** (see `canvas-presets.md` — including operations / marketing sizes)
    - **Strict house baseline or free creative?** (this determines style strictness — see `style-baseline.md`)
 2. **Read the relevant docs** in this order:
+   - `intake.md` — the thin-brief pick-list; run it first when topic / size / context is missing
    - `workflow.md` — six-stage production process
    - `principles.md` — what this skill **is and isn't**, plus rules for continuous / emissive materials and DOM-anchored shaders
    - `style-baseline.md` — how the Anystyle baseline works + when/how to deviate
@@ -43,6 +51,15 @@ When in doubt, **default to operations mode** — most users are operations folk
 - **Create the file directly with your file-write tool — do not shell out.** To pick NN, list `demo/` with your file tools and add 1. The helper `scripts/new-artifact.sh "<slug>"` does the same thing but is **for humans only**; an agent never needs to run it.
 
 > **Sandboxed / restricted agents (Codex, etc.):** never execute the bundled shell scripts (`install.sh`, `scripts/*.sh`). They are optional human conveniences. Do everything with your file-read/-write tools, and when a step needs a shell command (open a file, start a preview server, take a screenshot), **print the command for the user to run** instead of running it yourself.
+
+## Default: ship a parameter panel
+
+By default, every artifact ships with a small **Tweakpane** control panel exposing its
+meaningful knobs (accent, spacing, the lever's parameters, copy where practical) — don't
+ask whether the user wants one. The panel mounts **outside the `.stage` capture node**, so
+it never appears in the exported screenshot; static deliverables stay clean. See
+`tweakpane-css-tuning.md` and the tuner templates. **Omit the panel only when** the user
+asks for a clean single-purpose file, or the artifact has nothing continuous to tune.
 
 ## Anti-goals (refuse or redirect)
 

@@ -29,6 +29,11 @@ You can also enter operations mode silently — if the brief is concrete enough,
 
 ## The intake (≤ 60 seconds, max 1 question)
 
+**Thin brief?** If the user gave a vague one-liner (missing topic / size / context), run
+the structured pick-list in `intake.md` (Q1 size · Q2 goal-vs-free · Q3 lever) instead of
+free-form questioning — it's faster and gets better input than guessing. **Concrete brief?**
+Skip it and keep the confident-default behavior below.
+
 Read what the user gave you and identify what's missing. Ask **at most one** question, and only when something blocks the build. Otherwise default with confidence.
 
 | Missing | Default — don't ask |
